@@ -1,0 +1,21 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
+    "WEBSITE_TIME_ZONE": "Korea Standard Time",
+    "DAILY_SCHEDULE": "0 0 7 * * *",
+    "ORDERS_SOURCE": "local",
+    "ORDERS_IN_DIR": "samples",
+    "ORDERS_OUT_DIR": "out",
+    "REPORT_MODE": "dryrun",
+    "REPORT_OUTBOX": "out/outbox",
+    "REPORT_TO": "<REPORT_TO_ADDRESS>",
+    "REPORT_SENDER": "<REPORT_SENDER_ADDRESS>",
+    "GRAPH_TENANT_ID": "",
+    "GRAPH_CLIENT_ID": "",
+    "GRAPH_CLIENT_SECRET": "",
+    "LOGICAPP_URL": ""
+  }
+}

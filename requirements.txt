@@ -1,0 +1,4 @@
+# Azure Functions 배포용 (원격 빌드가 설치). 로컬 테스트는 requirements-dev.txt
+azure-functions>=1.18
+azure-storage-blob>=12.19
+openpyxl>=3.1

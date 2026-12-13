@@ -1,0 +1,35 @@
+{
+  "$comment": "Logic Apps(Consumption) 워크플로 정의 — Function 이 REPORT_MODE=logicapp 로 POST 한 리포트를 Outlook(Office 365) 메일로 전달. 포털 > Logic App > 코드 보기에 붙여넣은 뒤 office365 연결을 고객 계정으로 승인. Graph 앱 등록(관리자 동의)이 어려운 고객용 대안.",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": { "$connections": { "type": "Object", "defaultValue": {} }, "reportTo": { "type": "String", "defaultValue": "<REPORT_TO_ADDRESS>" } },
+    "triggers": {
+      "manual": {
+        "type": "Request", "kind": "Http",
+        "inputs": { "schema": { "type": "object", "properties": {
+          "subject": { "type": "string" }, "html": { "type": "string" }, "link": { "type": ["string", "null"] },
+          "fileName": { "type": "string" }, "fileBase64": { "type": ["string", "null"] }, "report": { "type": "object" } } } }
+      }
+    },
+    "actions": {
+      "Send_report_mail": {
+        "type": "ApiConnection",
+        "inputs": {
+          "host": { "connection": { "name": "@parameters('$connections')['office365']['connectionId']" } },
+          "method": "post", "path": "/v2/Mail",
+          "body": {
+            "To": "@parameters('reportTo')",
+            "Subject": "@triggerBody()?['subject']",
+            "Body": "<p>@{triggerBody()?['html']}</p>",
+            "Importance": "@{if(greater(length(triggerBody()?['report']?['red_items']), 0), 'High', 'Normal')}",
+            "Attachments": "@if(equals(triggerBody()?['fileBase64'], null), json('[]'), createArray(json(concat('{\"Name\":\"', triggerBody()?['fileName'], '\",\"ContentBytes\":\"', triggerBody()?['fileBase64'], '\"}'))))"
+          }
+        },
+        "runAfter": {}
+      },
+      "Response": { "type": "Response", "kind": "Http", "inputs": { "statusCode": 200, "body": "sent" }, "runAfter": { "Send_report_mail": ["Succeeded"] } }
+    },
+    "outputs": {}
+  }
+}
