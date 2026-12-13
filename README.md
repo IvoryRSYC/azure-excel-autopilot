@@ -84,7 +84,7 @@ What the tests cover / 테스트 범위:
 - KST → UTC NCRONTAB conversion, Function registration (timer + HTTP) and execution
 - independent formula recalculation with the `formulas` engine matches Python totals / 수식 독립 재계산
 
-CI runs the same suite on Python 3.9 and 3.11 (`.github/workflows/test.yml`).
+CI runs the same suite on Python 3.10 and 3.11 (3.9 verified locally; GitHub's current Ubuntu runner no longer ships 3.9) (`.github/workflows/test.yml`).
 
 ---
 
